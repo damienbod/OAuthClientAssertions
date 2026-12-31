@@ -1,7 +1,5 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Logging;
-using Microsoft.OpenApi;
 using NetEscapades.AspNetCore.SecurityHeaders.Infrastructure;
 using Serilog;
 
@@ -53,12 +51,12 @@ internal static class HostingExtensions
 
         services.ConfigureDPoPTokensForScheme("dpoptokenscheme");
 
-        services.AddAuthorization(options =>
-            options.AddPolicy("protectedScope", policy =>
+        services.AddAuthorizationBuilder()
+            .AddPolicy("protectedScope", policy =>
             {
                 policy.RequireClaim("scope", "scope-dpop");
-            })
-        );
+            });
+
 
         builder.Services.AddOpenApi(options =>
         {
